@@ -46,7 +46,9 @@
       <span class="barra-nombre">Dulce Valentina</span>
     </a>
     <div class="barra-acciones">
-      <button type="button" class="btn-duena" id="btn-duena" data-accion="duena">SOY LA DUEÑA</button>
+      <!-- Solo se muestra cuando la dueña ya inició sesión. Los clientes no lo ven.
+           La dueña entra con la dirección de la web terminada en  /#duena -->
+      <button type="button" class="btn-duena" id="btn-duena" data-accion="duena" hidden>MI PANEL</button>
       <button type="button" class="btn btn-carrito" id="btn-carrito" data-accion="abrir-carrito" aria-label="Abrir carrito">
         <svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.200" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.500" r="1.600" fill="currentColor"/><circle cx="17" cy="19.500" r="1.600" fill="currentColor"/></svg>
         <span class="carrito-texto">CARRITO</span>
@@ -117,7 +119,6 @@
   <footer class="pie">
     <svg class="deco-pie" aria-hidden="true"><use href="#ico-cupcake"/></svg>
     <p class="pie-texto">Dulce Valentina — Postres caseros. Hecho con amor en Iquitos ♥</p>
-    <p class="pie-tec">CATÁLOGO: SUPABASE POSTGRESQL // IA: GOOGLE GEMINI // WEB: VERCEL</p>
   </footer>
 
   <!-- ============ CARRITO (panel lateral) ============ -->

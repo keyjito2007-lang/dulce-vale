@@ -589,8 +589,17 @@ async function consultarAsistente(texto) {
 /* ------------------------------------------------------------
    10. ACCESO DE LA DUEÑA (Supabase Auth + tabla "admins")
    ------------------------------------------------------------ */
+/** El botón "MI PANEL" solo existe a la vista cuando la dueña ya está verificada. */
 function actualizarBotonDuena() {
-  $("#btn-duena").textContent = estado.admin ? "MI PANEL" : "SOY LA DUEÑA";
+  $("#btn-duena").hidden = !estado.admin;
+}
+
+/** La dueña entra con la dirección de la web terminada en  #duena  (ej. https://tu-web.vercel.app/#duena). */
+function revisarAccesoDuena() {
+  if (window.location.hash.toLowerCase() !== "#duena") return;
+  // Se quita el #duena de la barra de direcciones para que no quede a la vista
+  try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) { /* nada */ }
+  pulsarDuena();
 }
 
 /** Comprueba que el usuario exista en "admins". La RLS solo deja ver su propia fila. */
@@ -1136,6 +1145,8 @@ async function iniciar() {
   renderCatalogo();
   renderCarrito();
   await recuperarSesion();
+  revisarAccesoDuena();
+  window.addEventListener("hashchange", revisarAccesoDuena);
 }
 
 document.addEventListener("DOMContentLoaded", iniciar);
