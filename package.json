@@ -1,0 +1,17 @@
+{
+  "name": "dulce-valentina",
+  "version": "1.0.0",
+  "description": "Catálogo web de Dulce Valentina — Postres Caseros (Iquitos, Perú). Pedidos por WhatsApp, panel de la dueña con Supabase y asistente de antojos con Google Gemini.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "npx vercel dev",
+    "start": "npx vercel dev",
+    "deploy": "npx vercel --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

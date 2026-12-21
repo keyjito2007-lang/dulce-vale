@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dulce Valentina — Postres Caseros</title>
+  <meta name="description" content="Postres caseros hechos con amor en Iquitos, Perú. Mira el catálogo y pide por WhatsApp.">
+  <meta name="theme-color" content="#3A1F14">
+  <link rel="icon" href="img/logo.png">
+
+  <!-- Tipografías: script (Pacifico), texto (Nunito) y monoespaciada (Space Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Íconos SVG reutilizables (rodillo y cupcake, como en el logo) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-cupcake" viewBox="0 0 64 64">
+      <path d="M16 30c0-9 7-15 16-15s16 6 16 15z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M14 30h36l-5 24H19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M26 35l2 15M32 35v15M38 35l-2 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 4c3 2.5 5 5 0 9-5-4-3-6.500 0-9z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-rodillo" viewBox="0 0 96 32">
+      <rect x="22" y="6" width="52" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M22 16H6M74 16h16" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </svg>
+
+  <a class="saltar" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- ============ CINTILLO SUPERIOR ============ -->
+  <!-- EDITAR: si cambia el mensaje o la ciudad, edítalo aquí -->
+  <div class="cintillo" role="note">
+    <span class="cintillo-pista">POSTRES CASEROS ♥ HECHOS CON AMOR ♥ PEDIDOS POR WHATSAPP ♥ IQUITOS, PERÚ</span>
+  </div>
+
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <header class="barra">
+    <a class="barra-marca" href="#inicio" aria-label="Dulce Valentina, ir al inicio">
+      <img class="barra-logo" src="img/logo.png" alt="Logo de Dulce Valentina">
+      <span class="barra-nombre">Dulce Valentina</span>
+    </a>
+    <div class="barra-acciones">
+      <button type="button" class="btn-duena" id="btn-duena" data-accion="duena">SOY LA DUEÑA</button>
+      <button type="button" class="btn btn-carrito" id="btn-carrito" data-accion="abrir-carrito" aria-label="Abrir carrito">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.200" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.500" r="1.600" fill="currentColor"/><circle cx="17" cy="19.500" r="1.600" fill="currentColor"/></svg>
+        <span class="carrito-texto">CARRITO</span>
+        <span class="contador" id="contador-carrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ============ PORTADA (HERO) ============ -->
+    <section class="hero">
+      <div class="hero-tarjeta tarjeta-base">
+        <img class="hero-logo" src="img/logo.png" alt="Dulce Valentina — Postres Caseros. Hechos con amor.">
+        <!-- EDITAR: la dueña puede cambiar este texto de bienvenida -->
+        <p class="hero-texto">En Dulce Valentina preparamos postres caseros con ingredientes cuidados y mucho cariño, para endulzar tus momentos especiales.</p>
+        <div class="separador" aria-hidden="true"><span>♥</span></div>
+        <div class="hero-botones">
+          <a class="btn btn-primario" href="#catalogo">VER CATÁLOGO</a>
+          <a class="btn btn-secundario" href="#asistente">ANTÓJAME ALGO ✦</a>
+        </div>
+      </div>
+      <svg class="deco deco-rodillo" aria-hidden="true"><use href="#ico-rodillo"/></svg>
+      <svg class="deco deco-cupcake" aria-hidden="true"><use href="#ico-cupcake"/></svg>
+    </section>
+
+    <!-- ============ ASISTENTE DE ANTOJOS (IA) ============ -->
+    <section class="seccion" id="asistente" aria-labelledby="asistente-titulo">
+      <div class="panel">
+        <h2 class="titulo-script" id="asistente-titulo">✦ ASISTENTE DULCE VALENTINA</h2>
+        <p class="subtitulo">Cuéntame para qué ocasión es y te recomiendo postres del catálogo.</p>
+
+        <form id="asistente-form" autocomplete="off">
+          <label class="etiqueta-campo" for="asistente-texto">¿QUÉ ANTOJO TIENES?</label>
+          <textarea id="asistente-texto" rows="3" maxlength="300"
+            placeholder="Ej.: cumpleaños de mi hija, somos 10 personas, presupuesto S/ 80"></textarea>
+          <div class="rapidos" role="group" aria-label="Ideas rápidas">
+            <button type="button" class="chip" data-accion="rapido" data-texto="Es un cumpleaños y quiero algo especial para celebrar">CUMPLEAÑOS</button>
+            <button type="button" class="chip" data-accion="rapido" data-texto="Quiero un postre para compartir en familia, somos varias personas">PARA COMPARTIR</button>
+            <button type="button" class="chip" data-accion="rapido" data-texto="Tengo antojo de algo con mucho chocolate">ALGO CHOCOLATOSO</button>
+            <button type="button" class="chip" data-accion="rapido" data-texto="Busco un antojo rico y económico">ANTOJO ECONÓMICO</button>
+          </div>
+          <button type="submit" class="btn btn-primario" id="asistente-enviar">RECOMIÉNDAME ✦</button>
+        </form>
+
+        <div id="asistente-resultado" class="asistente-resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="seccion" id="catalogo" aria-labelledby="catalogo-titulo">
+      <h2 class="titulo-script" id="catalogo-titulo">Nuestros postres</h2>
+      <div class="separador" aria-hidden="true"><span>♥</span></div>
+
+      <div class="herramientas">
+        <label class="visually-hidden" for="buscador">Buscar postre por nombre</label>
+        <input type="search" id="buscador" maxlength="60" placeholder="Buscar postre por nombre…">
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+      </div>
+
+      <p class="aviso-demo" id="aviso-demo" hidden>Estás viendo el catálogo de demostración (aún no está conectado a la base de datos).</p>
+      <div class="grilla" id="grilla" aria-live="polite"></div>
+      <p class="vacio" id="estado-catalogo" hidden></p>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <svg class="deco-pie" aria-hidden="true"><use href="#ico-cupcake"/></svg>
+    <p class="pie-texto">Dulce Valentina — Postres caseros. Hecho con amor en Iquitos ♥</p>
+    <p class="pie-tec">CATÁLOGO: SUPABASE POSTGRESQL // IA: GOOGLE GEMINI // WEB: VERCEL</p>
+  </footer>
+
+  <!-- ============ CARRITO (panel lateral) ============ -->
+  <div class="velo" id="velo" hidden></div>
+  <aside class="carrito" id="carrito" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="carrito-cabecera">
+      <h2 class="titulo-script">Tu carrito</h2>
+      <button type="button" class="btn-cerrar" data-accion="cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="carrito-cuerpo">
+      <div id="carrito-items"></div>
+
+      <div class="carrito-total">
+        <span>TOTAL</span>
+        <strong class="mono" id="carrito-total">PEN 0.00</strong>
+      </div>
+
+      <form id="form-pedido" novalidate>
+        <label class="etiqueta-campo" for="cli-nombre">TU NOMBRE</label>
+        <input type="text" id="cli-nombre" maxlength="80" autocomplete="name" placeholder="¿Cómo te llamas?" required>
+
+        <label class="etiqueta-campo" for="cli-fecha">FECHA DE ENTREGA DESEADA</label>
+        <input type="date" id="cli-fecha" required>
+        <p class="ayuda" id="aviso-anticipacion" hidden></p>
+
+        <fieldset class="entrega">
+          <legend class="etiqueta-campo">ENTREGA</legend>
+          <label class="radio"><input type="radio" name="entrega" value="Recojo" checked> RECOJO</label>
+          <label class="radio"><input type="radio" name="entrega" value="Delivery"> DELIVERY</label>
+        </fieldset>
+
+        <div id="bloque-direccion" hidden>
+          <label class="etiqueta-campo" for="cli-direccion">DIRECCIÓN O REFERENCIA</label>
+          <input type="text" id="cli-direccion" maxlength="150" placeholder="Calle, número, referencia">
+        </div>
+
+        <label class="etiqueta-campo" for="cli-nota">NOTA (OPCIONAL)</label>
+        <textarea id="cli-nota" rows="2" maxlength="200" placeholder="Alguna indicación especial…"></textarea>
+
+        <!-- EDITAR: la dueña puede cambiar los medios de pago -->
+        <p class="pago">Pago por Yape / Plin al confirmar tu pedido</p>
+
+        <button type="submit" class="btn btn-primario btn-ancho" id="btn-whatsapp" disabled>PEDIR POR WHATSAPP ♥</button>
+        <button type="button" class="enlace" id="btn-vaciar" data-accion="vaciar">Vaciar carrito</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ============ MODAL: DETALLE DEL POSTRE ============ -->
+  <div class="modal" id="modal-producto" hidden role="dialog" aria-modal="true" aria-label="Detalle del postre">
+    <div class="modal-caja tarjeta-base">
+      <button type="button" class="btn-cerrar" data-accion="cerrar-modal" aria-label="Cerrar">✕</button>
+      <div id="detalle-contenido"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: LOGIN DE LA DUEÑA ============ -->
+  <div class="modal" id="modal-login" hidden role="dialog" aria-modal="true" aria-label="Acceso de la dueña">
+    <div class="modal-caja modal-chico tarjeta-base">
+      <button type="button" class="btn-cerrar" data-accion="cerrar-modal" aria-label="Cerrar">✕</button>
+      <h2 class="titulo-script">Acceso de la dueña</h2>
+      <p class="subtitulo">Solo Valentina puede entrar aquí.</p>
+      <form id="form-login" autocomplete="on">
+        <label class="etiqueta-campo" for="login-correo">CORREO</label>
+        <input type="email" id="login-correo" maxlength="120" autocomplete="username" required>
+        <label class="etiqueta-campo" for="login-clave">CONTRASEÑA</label>
+        <input type="password" id="login-clave" maxlength="200" autocomplete="current-password" required>
+        <p class="error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primario btn-ancho" id="login-enviar">ENTRAR</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ PANEL DE LA DUEÑA ============
+       Este contenedor empieza VACÍO. El código solo dibuja el panel
+       después de comprobar que el usuario está en la tabla "admins". -->
+  <div class="admin" id="admin-root" hidden role="dialog" aria-modal="true" aria-label="Panel de la dueña"></div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Supabase JS (cliente oficial) y lógica de la web -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "demo-1",
+    "nombre": "Torta de chocolate",
+    "descripcion": "Torta de chocolate en capas, con relleno y ganache brillante por encima, coronada con un rosetón de crema de chocolate. Hecha en casa, con mucho cariño.",
+    "precio": 0,
+    "categoria": "Tortas",
+    "imagen_url": "img/torta-chocolate.jpg",
+    "imagenes_extra": [],
+    "porciones": null,
+    "sabor": null,
+    "dias_anticipacion": null,
+    "disponible": true,
+    "destacado": true,
+    "_editar": "Confirmar precio, porciones, sabor y días de anticipación. Con precio 0 la web muestra PRECIO POR CONFIRMAR."
+  },
+  {
+    "id": "demo-2",
+    "nombre": "Leche asada",
+    "descripcion": "Leche asada casera con su capa dorada de caramelo por encima. Un postre sencillo y reconfortante, hecho con cariño.",
+    "precio": 0,
+    "categoria": "Flanes y leche asada",
+    "imagen_url": "img/leche-asada.jpg",
+    "imagenes_extra": [],
+    "porciones": null,
+    "sabor": null,
+    "dias_anticipacion": null,
+    "disponible": true,
+    "destacado": false,
+    "_editar": "Confirmar precio, porciones, sabor y días de anticipación."
+  },
+  {
+    "id": "demo-3",
+    "nombre": "Torta 3 sabores",
+    "descripcion": "Torta de tres capas (chocolate, vainilla y una capa rosada) cubierta con crema rosada. Alegre y perfecta para compartir en tus celebraciones.",
+    "precio": 0,
+    "categoria": "Tortas",
+    "imagen_url": "img/torta-3-sabores.jpg",
+    "imagenes_extra": [],
+    "porciones": null,
+    "sabor": null,
+    "dias_anticipacion": null,
+    "disponible": true,
+    "destacado": false,
+    "_editar": "Confirmar precio, porciones, sabor y días de anticipación."
+  }
+]
